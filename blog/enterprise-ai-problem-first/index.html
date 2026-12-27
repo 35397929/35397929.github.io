@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script>
+    let theme
+    try { theme=localStorage.getItem('theme') } catch {}
+    document.documentElement.dataset.theme=theme==='dark'||theme!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'
+  </script><title>进企业现场做 AI 落地，最怕把“客户指定的解法”当成真问题 · 欧阳宇豪</title><meta name="description" content="从国家电网、中车产投实训沙箱到多行业流程改造：为什么进场第一步不是问“你们有什么 AI 需求”，而是先跟完一笔真实业务。"><meta property="og:title" content="进企业现场做 AI 落地，最怕把“客户指定的解法”当成真问题 · 欧阳宇豪"><meta property="og:description" content="从国家电网、中车产投实训沙箱到多行业流程改造：为什么进场第一步不是问“你们有什么 AI 需求”，而是先跟完一笔真实业务。"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/_astro/Base.Dspkif1U.css"></head><body><header class="site-header container"><a class="brand" href="/"><img src="/favicon.svg" alt="" width="34" height="34">欧阳宇豪</a><nav aria-label="主导航"><a href="/">首页</a><a href="/projects/">作品</a><a href="/resume/">标准简历</a><a href="/blog/" aria-current="page">实战笔记</a></nav><button id="theme" aria-label="切换暗金主题"><span>纸本</span><i>/</i><span>暗金</span></button><a class="button primary" href="/#contact">联系我 ↗</a></header><main id="main"><article class="container article"><a class="back" href="/blog/">← 全部文章</a><header class="article-head"><h1>进企业现场做 AI 落地，最怕把“客户指定的解法”当成真问题</h1><div class="card-meta"><time datetime="2026-12-18T00:00:00.000Z">2026年12月18日</time><ul class="tags"><li>企业 AI 落地</li><li>FDE</li><li>业务流程改造</li></ul></div></header><div class="prose"><p>跟团队一起进企业做 AI 内训和业务梳理这两年，我越来越确信一件事：<strong>一上来就开会问业务部门“你们有什么 AI 需求”，大概率只能拿到一堆没法落地的空泛愿望。</strong></p>
+<p>最常见的回答无非两种：一种叫“我们也想做个智能体提提效”，太虚；另一种叫“帮我做个自动填表”或者“帮我拍几条 AI 短剧”，看似很具体，其实只是客户自己拍脑袋想出来的“解法”，未必是真问题。</p>
+<h2 id="先跟完一笔业务再把诉求翻译成工作问题">先跟完一笔业务，再把诉求翻译成工作问题</h2>
+<p>真正管用的做法，是请一线岗位上的同事打开他平时干活的电脑，拿刚刚处理完的一笔真实业务从头走一遍。</p>
+<p>流程图上可能只画了“收集资料 → 整理汇总 → 提交系统”三步；但坐在旁边看他操作就会发现：他得先去十几个普通微信群里翻客户 <code>@</code> 他的零散订货消息，核对“后面那句改成 3 件到底是追加还是覆盖”，再把俗称对上系统里的商品规格编码。真正卡住效率的，全藏在这些需求文档没写的来回确认里。</p>
+<p>遇到客户直接指定解法时，我习惯先用一句话把原话重写一遍：</p>
+<blockquote>
+<p><strong>谁，在处理什么具体任务时，因为哪一步卡住，造成了什么影响，希望改善到什么程度——且哪一步必须保留人工复核。</strong></p>
+</blockquote>
+<p>比如物流企业老板说“想做 AI 短剧蹭流量”，拆回 B2B 获客本质就会发现：货主找物流看重的根本不是剧情反转，而是专线履约稳定性和异常处理能力；把方案拉回“真实运输履约场景的可持续 AI 视觉内容流水线”，线索转化才算得过账来。</p>
+<h2 id="验收前移与无依据拒答的安全底线">验收前移与“无依据拒答”的安全底线</h2>
+<p>在参与国家电网办公实战课与《只此青年》采编工作坊的模拟沙箱设计时，我们把两条规则钉死在了练习里：</p>
+<ol>
+<li><strong>绝不拿生产敏感资料直接喂公网模型</strong>，课堂一律用脱敏模拟材料演练知识库与制度问答；</li>
+<li><strong>必须测试“缺资料拒答”与“范围外提问”</strong>：每一条回答都要锚定到具体文件章节，知识库里没有依据时必须诚实返回“暂无相关内容”，并且明确 <strong>Agent 没有自行发布权</strong>，终审签字权永远在业务负责人手里。</li>
+</ol>
+<p>算清全链路耗时（把准备材料、人工核对、纠错返工全算进去），跑通一个离开工程师也能自己转起来的窄闭环，再把业务规则、脱敏样例和复用边界留下来——这才是企业现场真正愿意长期买单的 AI 交付。</p>
+</div></article></main><footer class="container"><span>© 2026 欧阳宇豪</span><a href="#">回到顶部 ↑</a></footer><script type="module">var e=document.documentElement,t=document.querySelector(`#theme`),n=()=>t.setAttribute(`aria-pressed`,String(e.dataset.theme===`dark`));n(),t.onclick=()=>{e.dataset.theme=e.dataset.theme===`dark`?`light`:`dark`,n();try{localStorage.setItem(`theme`,e.dataset.theme)}catch{}};var r=document.querySelectorAll(`[data-filter]`);r.forEach(e=>e.onclick=()=>{r.forEach(t=>t.setAttribute(`aria-pressed`,String(t===e))),document.querySelectorAll(`[data-category]`).forEach(t=>{t.hidden=e.dataset.filter!==`all`&&t.dataset.category!==e.dataset.filter})}),document.querySelector(`[data-print]`)?.addEventListener(`click`,()=>window.print()),document.querySelectorAll(`[data-copy]`).forEach(e=>{let t=e.textContent,n;e.onclick=async()=>{let r=e.dataset.copy;try{await navigator.clipboard.writeText(r),e.textContent=`已复制 ✓`,clearTimeout(n),n=window.setTimeout(()=>e.textContent=t,1600)}catch{window.prompt(`请手动复制`,r)}}});</script></body></html>

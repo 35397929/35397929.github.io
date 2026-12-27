@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script>
+    let theme
+    try { theme=localStorage.getItem('theme') } catch {}
+    document.documentElement.dataset.theme=theme==='dark'||theme!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'
+  </script><title>别囤 AI 库存：把开源 Skill 当毛坯房，磨成自己的确定性工具链 · 欧阳宇豪</title><meta name="description" content="下载别人的开源 Skill 跑两遍就吃灰？分享我做 Queque Studio 公众号核验管线时，如何把重复动作拆给 Python 门禁脚本、把创作留给大模型。"><meta property="og:title" content="别囤 AI 库存：把开源 Skill 当毛坯房，磨成自己的确定性工具链 · 欧阳宇豪"><meta property="og:description" content="下载别人的开源 Skill 跑两遍就吃灰？分享我做 Queque Studio 公众号核验管线时，如何把重复动作拆给 Python 门禁脚本、把创作留给大模型。"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/_astro/Base.Dspkif1U.css"></head><body><header class="site-header container"><a class="brand" href="/"><img src="/favicon.svg" alt="" width="34" height="34">欧阳宇豪</a><nav aria-label="主导航"><a href="/">首页</a><a href="/projects/">作品</a><a href="/resume/">标准简历</a><a href="/blog/" aria-current="page">实战笔记</a></nav><button id="theme" aria-label="切换暗金主题"><span>纸本</span><i>/</i><span>暗金</span></button><a class="button primary" href="/#contact">联系我 ↗</a></header><main id="main"><article class="container article"><a class="back" href="/blog/">← 全部文章</a><header class="article-head"><h1>别囤 AI 库存：把开源 Skill 当毛坯房，磨成自己的确定性工具链</h1><div class="card-meta"><time datetime="2026-12-22T00:00:00.000Z">2026年12月22日</time><ul class="tags"><li>Agent Skill</li><li>Queque Studio</li><li>确定性校验</li></ul></div></header><div class="prose"><p>身边很多朋友刚开始玩 Codex 或 Claude Code 时，特别容易陷入一种“囤库存循环”：看到社区里有人开源了一个几十星的 Skill，第一反应是赶紧拉到本地跑两遍。第一天觉得真香，第三天就扔在文件夹里吃灰了。</p>
+<p>原因其实很简单：<strong>它厉害在作者自己的业务里，不等于直接契合你的资料格式、审美习惯和交付底线。</strong></p>
+<p>后来我给自己定了一条规矩——把所有外部 Skill 都当成“毛坯房”，按五个动作改造成自己的工具：</p>
+<ol>
+<li><strong>先拿真实任务跑通一遍</strong>，看清它哪一步在真干活、哪一步只是凑字数的漂亮话；</li>
+<li><strong>删掉多余的花架子</strong>，把用不上的分支、炫技提示词和冗余角色设定全砍掉；</li>
+<li><strong>改掉不合拍的默认规则</strong>，换成自己的禁词表、版式标准和目录结构；</li>
+<li><strong>接入自己的真实资料与工作流</strong>；</li>
+<li><strong>把最怕出错的环节写成确定性代码脚本</strong>，而不是指望大模型“自觉遵守”。</li>
+</ol>
+<h2 id="用-python-门禁管住事实和定稿">用 Python 门禁管住事实和定稿</h2>
+<p>做 <a href="https://github.com/35397929/queque-studio">Queque Studio</a> 微信公众号生产管线时，我踩过两个最痛的坑：一是长文涉及多方资料时，模型容易把“事件发生时间”“报道发布时间”和“政策生效时间”揉成一团；二是正文明明已经一字一句确认定稿了，进到 HTML 排版阶段，模型又忍不住“顺手润色”改掉几个词。</p>
+<p>靠在提示词里写十遍“严禁修改原文”是没有用的。我的做法是直接上两道 Python 校验门禁：</p>
+<ul>
+<li><strong>写稿前跑 <code>validate_sources.py</code></strong>：强制检查 <code>SOURCES.md</code> 台账里的每一条核心事实是否有明确出处、三条时间线是否分列、未证实信息是否显式标了降级处理；门禁不过，不进正文阶段。</li>
+<li><strong>排版后跑定稿冻结比对与 <code>check_article_package.py</code></strong>：把确认过的原稿作为唯一冻结真身，归一化空白字符后逐段比对原稿、中间结构与最终内联 CSS 公众号 HTML；哪怕多改了一个字、漏嵌了一张正文配图，脚本直接报错打回。</li>
+</ul>
+<h2 id="结果工具顺着人的方式干活">结果：工具顺着人的方式干活</h2>
+<p>当“查时间线、锁原文、验交付包”这些确定性的脏活全部交给脚本兜底后，大模型反而能专心把第一人称的现场感和叙事节奏写透。用这套管线跑出的新公众号冷启动文章，我在全程一字未改的情况下直接发布，单篇跑出了 <strong>4,537+ 真实阅读、649 次收藏与分享、单篇新增 134+ 关注</strong>，直接进了官方推荐池。</p>
+<p>好用的 Agent Skill 从来不是囤出来的，是在真实业务里一遍遍拿代码护栏磨出来的。</p>
+</div></article></main><footer class="container"><span>© 2026 欧阳宇豪</span><a href="#">回到顶部 ↑</a></footer><script type="module">var e=document.documentElement,t=document.querySelector(`#theme`),n=()=>t.setAttribute(`aria-pressed`,String(e.dataset.theme===`dark`));n(),t.onclick=()=>{e.dataset.theme=e.dataset.theme===`dark`?`light`:`dark`,n();try{localStorage.setItem(`theme`,e.dataset.theme)}catch{}};var r=document.querySelectorAll(`[data-filter]`);r.forEach(e=>e.onclick=()=>{r.forEach(t=>t.setAttribute(`aria-pressed`,String(t===e))),document.querySelectorAll(`[data-category]`).forEach(t=>{t.hidden=e.dataset.filter!==`all`&&t.dataset.category!==e.dataset.filter})}),document.querySelector(`[data-print]`)?.addEventListener(`click`,()=>window.print()),document.querySelectorAll(`[data-copy]`).forEach(e=>{let t=e.textContent,n;e.onclick=async()=>{let r=e.dataset.copy;try{await navigator.clipboard.writeText(r),e.textContent=`已复制 ✓`,clearTimeout(n),n=window.setTimeout(()=>e.textContent=t,1600)}catch{window.prompt(`请手动复制`,r)}}});</script></body></html>
